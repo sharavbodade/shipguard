@@ -1,0 +1,26 @@
+{
+  "name": "shipguard-forge-app",
+  "version": "1.0.0",
+  "description": "ShipGuard — Contextual Blast-Radius, ADR Drift & Release Confidence Engine for Atlassian Forge (Codegeist 2026)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix static/frontend run build",
+    "dev:preview": "npm --prefix static/frontend run dev",
+    "preview:built": "npm --prefix static/frontend run preview",
+    "test": "node --test tests/*.test.js",
+    "validate:manifest": "node scripts/validate-manifest.js",
+    "forge:register": "forge register",
+    "forge:lint": "forge lint",
+    "forge:deploy": "npm run build && forge deploy",
+    "forge:install": "forge install"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
