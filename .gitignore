@@ -6,3 +6,5 @@ static/frontend/dist/
 .DS_Store
 *.log
 coverage/
+video-output/
+*.mp4
