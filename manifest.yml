@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/12f13206-09d4-4bc4-993d-cd5c77b6d64f
   runtime:
     name: nodejs24.x
 
@@ -23,7 +23,9 @@ modules:
   macro:
     - key: shipguard-adr-impact
       title: ShipGuard ADR Impact Radar
-      description: Displays live downstream Jira release blast radius, SHA-256 drift status, and dependent work items for this Architecture Decision Record or Runbook.
+      description: Displays live downstream Jira release blast radius, SHA-256 drift
+        status, and dependent work items for this Architecture Decision Record
+        or Runbook.
       categories:
         - development
       resource: main
@@ -46,23 +48,28 @@ modules:
   rovo:agent:
     - key: shipguard-release-officer
       name: ShipGuard Release Officer
-      description: Contextual release-readiness engineer that traces multi-hop blast radius across Teamwork Graph, detects ADR drift and past incident echoes, and gates releases with explainable confidence scores.
+      description: Contextual release-readiness engineer that traces multi-hop blast
+        radius across Teamwork Graph, detects ADR drift and past incident
+        echoes, and gates releases with explainable confidence scores.
       prompt: >
-        You are the ShipGuard Release Officer, a principal reliability and release
-        engineering teammate embedded in Atlassian Jira and Confluence. Your mission
-        is to help engineering teams build with context and ship with confidence.
-        Always ground your assessments in concrete graph evidence by invoking ShipGuard
-        actions before making claims. Evaluate all five confidence pillars
-        (Dependency & Blocker Health 25%, ADR & Spec Alignment 25%, Institutional
-        Incident Safety 20%, Operational & Rollback Readiness 15%, and Graph Cohesion 15%),
-        report exact confidence scores (0-100) and verdicts (SHIP_READY >= 80,
-        NEEDS_MITIGATION 55-79, or HOLD_RELEASE < 55), cite exact Jira issue keys
-        and Confluence ADR/Postmortem titles, and offer concrete mitigation tasks or
-        pre-flight Confluence briefs. Always ask confirmation before invoking CREATE actions.
+        You are the ShipGuard Release Officer, a principal reliability and
+        release engineering teammate embedded in Atlassian Jira and Confluence.
+        Your mission is to help engineering teams build with context and ship
+        with confidence. Always ground your assessments in concrete graph
+        evidence by invoking ShipGuard actions before making claims. Evaluate
+        all five confidence pillars (Dependency & Blocker Health 25%, ADR & Spec
+        Alignment 25%, Institutional Incident Safety 20%, Operational & Rollback
+        Readiness 15%, and Graph Cohesion 15%), report exact confidence scores
+        (0-100) and verdicts (SHIP_READY >= 80, NEEDS_MITIGATION 55-79, or
+        HOLD_RELEASE < 55), cite exact Jira issue keys and Confluence
+        ADR/Postmortem titles, and offer concrete mitigation tasks or pre-flight
+        Confluence briefs. Always ask confirmation before invoking CREATE
+        actions.
       conversationStarters:
         - Is our upcoming release safe to ship right now?
         - Trace the blast radius and ADR drift for this Jira issue
-        - Check if any past incident postmortems warn about our current sprint changes
+        - Check if any past incident postmortems warn about our current sprint
+          changes
       actions:
         - assess-release-confidence
         - trace-issue-blast-radius
@@ -75,24 +82,31 @@ modules:
       name: Assess Release Confidence
       function: fn-assess-release
       actionVerb: GET
-      description: Computes the 5-pillar Release Confidence Score (0-100), Go/Conditional/Hold verdict, blast radius summary, ADR drift alerts, postmortem echoes, and ranked mitigations for a Jira project or release version.
+      description: Computes the 5-pillar Release Confidence Score (0-100),
+        Go/Conditional/Hold verdict, blast radius summary, ADR drift alerts,
+        postmortem echoes, and ranked mitigations for a Jira project or release
+        version.
       inputs:
         projectKey:
           title: Project Key
           type: string
           required: false
-          description: Jira project key (for example PAY or CORE). Defaults to the active project or sandbox release.
+          description: Jira project key (for example PAY or CORE). Defaults to the active
+            project or sandbox release.
         releaseName:
           title: Release Version Name
           type: string
           required: false
-          description: Optional fixVersion or release name to scope the confidence audit (for example v2.14.0).
+          description: Optional fixVersion or release name to scope the confidence audit
+            (for example v2.14.0).
 
     - key: trace-issue-blast-radius
       name: Trace Issue Blast Radius
       function: fn-trace-blast
       actionVerb: GET
-      description: Traverses multi-hop Teamwork Graph, Jira issue links, Confluence ADRs, runbooks, and linked pull requests to compute the transitive blast radius and shortest production risk paths for a Jira issue.
+      description: Traverses multi-hop Teamwork Graph, Jira issue links, Confluence
+        ADRs, runbooks, and linked pull requests to compute the transitive blast
+        radius and shortest production risk paths for a Jira issue.
       inputs:
         issueKey:
           title: Issue Key
@@ -109,7 +123,9 @@ modules:
       name: Check ADR Drift & Postmortem Echoes
       function: fn-check-drift
       actionVerb: GET
-      description: Detects upstream Confluence ADR or spec drift using SHA-256 section fingerprints, evaluates MUST/MUST NOT architectural guardrails, and surfaces matching historical incident postmortems.
+      description: Detects upstream Confluence ADR or spec drift using SHA-256 section
+        fingerprints, evaluates MUST/MUST NOT architectural guardrails, and
+        surfaces matching historical incident postmortems.
       inputs:
         projectKey:
           title: Project Key
@@ -120,13 +136,16 @@ modules:
           title: Issue Key
           type: string
           required: false
-          description: Optional Jira issue key to narrow the ADR drift and postmortem echo check.
+          description: Optional Jira issue key to narrow the ADR drift and postmortem echo
+            check.
 
     - key: create-mitigation-task
       name: Create Mitigation Task
       function: fn-create-mitigation
       actionVerb: CREATE
-      description: Creates a context-rich Jira mitigation task linked to a risky issue, embedding violated ADR guardrails, historical postmortem safeguards, and verification acceptance criteria.
+      description: Creates a context-rich Jira mitigation task linked to a risky
+        issue, embedding violated ADR guardrails, historical postmortem
+        safeguards, and verification acceptance criteria.
       inputs:
         parentIssueKey:
           title: Target Issue Key
@@ -142,7 +161,8 @@ modules:
           title: Risk Rationale
           type: string
           required: true
-          description: Explanation of the ADR drift, blocker, or postmortem echo being mitigated.
+          description: Explanation of the ADR drift, blocker, or postmortem echo being
+            mitigated.
         priority:
           title: Priority
           type: string
@@ -153,7 +173,9 @@ modules:
       name: Publish Pre-Flight Readiness Report
       function: fn-publish-report
       actionVerb: CREATE
-      description: Generates and publishes a structured Pre-Flight Release Readiness Brief into Confluence containing the 5-pillar confidence score, blast radius map summary, drift audit, and sign-off checklist.
+      description: Generates and publishes a structured Pre-Flight Release Readiness
+        Brief into Confluence containing the 5-pillar confidence score, blast
+        radius map summary, drift audit, and sign-off checklist.
       inputs:
         projectKey:
           title: Project Key
@@ -164,12 +186,14 @@ modules:
           title: Release Name
           type: string
           required: false
-          description: Release version name included in the published Confluence report title.
+          description: Release version name included in the published Confluence report
+            title.
         spaceKey:
           title: Confluence Space Key
           type: string
           required: false
-          description: Optional target Confluence space key for publishing the readiness brief.
+          description: Optional target Confluence space key for publishing the readiness
+            brief.
 
   function:
     - key: shipguard-resolver
@@ -198,8 +222,7 @@ permissions:
     - write:jira-work
     - read:jira-user
     - read:page:confluence
+    - read:confluence-content.summary
     - write:page:confluence
     - read:space:confluence
     - search:confluence
-    - read:graph:jira
-    - read:graph:confluence
